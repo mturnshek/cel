@@ -24,6 +24,9 @@ class CellularAutomaton2D:
         # Create a shifted matrix with the same shape as `grid` for each neighbor cell
         # that must be included, as defined by the neighborhood.
         self._shifts = self._generate_shifts()
+        
+        # Convert list to tuple for JIT compilation
+        self._shifts_tuple = tuple(self._shifts)
 
         self._generate_next_grid_jit = jax.jit(
             self._generate_next_grid, static_argnums=[1, 2]
@@ -58,7 +61,8 @@ class CellularAutomaton2D:
 
     def step(self, n=1):
         for i in range(n):
-            self.grid = self._generate_next_grid_jit(self.grid, self._shifts, self.rule)
+            # Use the tuple version of shifts instead of the list
+            self.grid = self._generate_next_grid_jit(self.grid, self._shifts_tuple, self.rule)
 
     def _generate_shifts(self):
         height = len(self.neighborhood)

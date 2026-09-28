@@ -46,7 +46,7 @@
   async function move(delta: number) {
     if (!ready || changing || !delta) return;
     try {
-      apply(await client.call<Status>('advance', { delta }));
+      apply(await client.call('advance', { delta }));
     } catch (e) {
       fail(e);
     }
@@ -79,9 +79,7 @@
       selected = availablePresets[0].index;
     }
     try {
-      apply(
-        await client.call<Status>('select', { preset: selected, parallel }),
-      );
+      apply(await client.call('select', { preset: selected, parallel }));
     } catch (e) {
       fail(e);
     } finally {
@@ -92,13 +90,7 @@
     saving = true;
     notice = '';
     try {
-      const {
-        blob,
-        frame: at,
-        key,
-      } = await client.call<{ blob: Blob; frame: number; key: string }>(
-        'export',
-      );
+      const { blob, frame: at, key } = await client.call('export');
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -153,11 +145,9 @@
     async function start() {
       try {
         const offscreen = canvas.transferControlToOffscreen();
-        const initial = await client.call<{ presets: Preset[] } & Status>(
-          'init',
-          { canvas: offscreen },
-          [offscreen],
-        );
+        const initial = await client.call('init', { canvas: offscreen }, [
+          offscreen,
+        ]);
         if (!alive) return;
         presets = initial.presets;
         apply(initial);

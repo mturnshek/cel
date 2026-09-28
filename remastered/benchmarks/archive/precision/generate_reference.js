@@ -1,9 +1,11 @@
 // Development check only; the viewer has no dependency on Node or the old repo.
-// Usage: node remastered/generate_reference.js /path/to/cellular_automata_color_mixing
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
-const crypto = require('crypto');
+// Usage: node benchmarks/archive/precision/generate_reference.js /path/to/cellular_automata_color_mixing
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import vm from 'node:vm';
+import crypto from 'node:crypto';
 const digest = data => crypto.createHash('sha256').update(data).digest('hex');
 const names = ['snowflakes_flashing', 'shivas_locket', 'shiva_appears1', 'sketch',
     'solenoidic_whirls', 'whirlpools_brain', 'entropic_decay', 'brainwaves'];

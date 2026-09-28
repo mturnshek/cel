@@ -1,6 +1,6 @@
 use crate::{ordered::Ordered, preset::Preset};
 use std::{collections::VecDeque, rc::Rc};
-pub const STRIDE: usize = 128;
+pub const STRIDE: usize = 64;
 pub const CACHE_FRAMES: usize = 2 * STRIDE;
 pub struct CpuHistory {
     pub index: usize,
@@ -89,18 +89,18 @@ impl CpuHistory {
 mod tests {
     use super::*;
     #[test]
-    fn checkpoints_every_128_steps() {
+    fn checkpoints_every_64_steps() {
         let mut p = crate::preset::PRESETS[0];
         p.width = 9;
         p.height = 9;
         let mut h = CpuHistory::new(p);
         for step in 1..=386 {
             h.advance(1);
-            assert_eq!(h.checkpoints.len(), step / 128 + 1);
+            assert_eq!(h.checkpoints.len(), step / 64 + 1);
             assert!(h.blocks.len() <= 2);
         }
         h.advance(-386);
-        assert_eq!(h.checkpoints.len(), 4);
+        assert_eq!(h.checkpoints.len(), 7);
         assert_eq!(*h.frame(0), p.initial());
     }
 }

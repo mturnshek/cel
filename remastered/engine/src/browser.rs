@@ -48,7 +48,7 @@ impl Viewer {
         if let Some(cpu) = &mut self.cpu {
             let state = cpu.advance(delta);
             if draw {
-                self.gpu.upload_draw(&state, true)?;
+                self.gpu.upload_draw(&state)?;
             }
             Ok(())
         } else {

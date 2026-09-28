@@ -49,7 +49,7 @@ precomputed neighbor indices, and strict arithmetic. Compilation was warmed
 before measurement. Its `Preset.step` was timed in five batches of 512 frames;
 the median is the baseline. Source state snapshots were captured independently
 through 3600 frames before removing that viewer. The previous checkpoint/draw
-results remain in `checkpoint_performance.json` for historical context.
+results remain in `archive/checkpoint_performance.json` for historical context.
 
 Each browser engine is reset, warmed for 64 steps, and drained before timing.
 Five batches of 512 steps are run; the reported time per step is the median.
@@ -94,5 +94,5 @@ must be installed for these browser scripts; they launch an isolated temporary
 profile and close it afterward. No extension or desktop-app integration is used.
 
 The historical original-double/float16/BF16 experiments remain separate in
-`precision_report.md`. This migration compares against the subsequently agreed
+`archive/precision/precision_report.md`. This migration compares against the subsequently agreed
 float32/8-bit viewer, not the original JavaScript's double-precision trajectory.

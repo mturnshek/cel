@@ -8,11 +8,11 @@
     "dev": "vite --host 127.0.0.1",
     "build": "npm run wasm && svelte-check --tsconfig ./tsconfig.json && vite build",
     "check": "svelte-check --tsconfig ./tsconfig.json",
-    "test": "node --test src/*.test.js && cargo test --release --manifest-path engine/Cargo.toml",
+    "test": "node --experimental-strip-types --test src/*.test.js && cargo test --release --manifest-path engine/Cargo.toml",
     "predev": "npm run wasm",
     "test:browser": "node scripts/browser-controls.mjs && node scripts/verify-render.mjs && node scripts/verify-samsara.mjs",
     "bench": "node scripts/benchmark-browser.mjs",
-    "format": "prettier --write src --ignore-path .gitignore && cargo fmt --manifest-path engine/Cargo.toml"
+    "format": "prettier --write src scripts --ignore-path .gitignore && cargo fmt --manifest-path engine/Cargo.toml"
   },
   "dependencies": {
     "svelte": "^5.0.0"
@@ -28,6 +28,6 @@
     "vite": "^7.0.0"
   },
   "engines": {
-    "node": "^20.19 || ^22.12 || >=24"
+    "node": "^22.12 || >=24"
   }
 }

@@ -14,7 +14,7 @@ pub struct Gpu {
     surface: wgpu::Surface<'static>,
     canvas: web_sys::OffscreenCanvas,
     config: wgpu::SurfaceConfiguration,
-    compute: wgpu::ComputePipeline,
+    compute: Option<wgpu::ComputePipeline>,
     renderer: wgpu::RenderPipeline,
     uniform: wgpu::Buffer,
     buffers: Vec<wgpu::Buffer>,
@@ -83,15 +83,6 @@ impl Gpu {
             view_formats: vec![],
             color_space: Default::default(),
         };
-        let shader = device.create_shader_module(wgpu::include_wgsl!("parallel.wgsl"));
-        let compute = device.create_compute_pipeline(&wgpu::ComputePipelineDescriptor {
-            label: Some("Parallel update"),
-            layout: None,
-            module: &shader,
-            entry_point: Some("step"),
-            compilation_options: Default::default(),
-            cache: None,
-        });
         let shader = device.create_shader_module(wgpu::include_wgsl!("render.wgsl"));
         let renderer = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
             label: Some("Original palettes"),
@@ -130,7 +121,7 @@ impl Gpu {
             surface,
             canvas,
             config,
-            compute,
+            compute: None,
             renderer,
             uniform,
             buffers: vec![],
@@ -191,30 +182,53 @@ impl Gpu {
                 0,
             ]),
         );
-        let slots = if parallel { CACHE_FRAMES } else { 2 };
+        // CPU execution only needs a single display buffer. Compute pipelines,
+        // bindings, and checkpoints belong exclusively to GPU execution.
+        self.compute = if parallel {
+            let shader = self
+                .device
+                .create_shader_module(wgpu::include_wgsl!("parallel.wgsl"));
+            Some(
+                self.device
+                    .create_compute_pipeline(&wgpu::ComputePipelineDescriptor {
+                        label: Some("Parallel update"),
+                        layout: None,
+                        module: &shader,
+                        entry_point: Some("step"),
+                        compilation_options: Default::default(),
+                        cache: None,
+                    }),
+            )
+        } else {
+            None
+        };
+        let slots = if parallel { CACHE_FRAMES } else { 1 };
         for _ in 0..slots {
             self.buffers.push(self.buffer("Reconstruction cache"));
         }
         for i in 0..slots {
-            self.compute_groups
-                .push(self.device.create_bind_group(&wgpu::BindGroupDescriptor {
-                    label: None,
-                    layout: &self.compute.get_bind_group_layout(0),
-                    entries: &[
-                        wgpu::BindGroupEntry {
-                            binding: 0,
-                            resource: self.buffers[i].as_entire_binding(),
-                        },
-                        wgpu::BindGroupEntry {
-                            binding: 1,
-                            resource: self.buffers[(i + 1) % slots].as_entire_binding(),
-                        },
-                        wgpu::BindGroupEntry {
-                            binding: 2,
-                            resource: self.uniform.as_entire_binding(),
-                        },
-                    ],
-                }));
+            if let Some(compute) = &self.compute {
+                self.compute_groups.push(self.device.create_bind_group(
+                    &wgpu::BindGroupDescriptor {
+                        label: None,
+                        layout: &compute.get_bind_group_layout(0),
+                        entries: &[
+                            wgpu::BindGroupEntry {
+                                binding: 0,
+                                resource: self.buffers[i].as_entire_binding(),
+                            },
+                            wgpu::BindGroupEntry {
+                                binding: 1,
+                                resource: self.buffers[(i + 1) % slots].as_entire_binding(),
+                            },
+                            wgpu::BindGroupEntry {
+                                binding: 2,
+                                resource: self.uniform.as_entire_binding(),
+                            },
+                        ],
+                    },
+                ));
+            }
             self.render_groups
                 .push(self.device.create_bind_group(&wgpu::BindGroupDescriptor {
                     label: None,
@@ -230,6 +244,9 @@ impl Gpu {
                         },
                     ],
                 }));
+        }
+        if !parallel {
+            return;
         }
         let initial = p.initial();
         self.queue
@@ -251,7 +268,7 @@ impl Gpu {
                 label: None,
                 timestamp_writes: None,
             });
-            pass.set_pipeline(&self.compute);
+            pass.set_pipeline(self.compute.as_ref().expect("GPU execution pipeline"));
             pass.set_bind_group(0, &self.compute_groups[from % CACHE_FRAMES], &[]);
             pass.dispatch_workgroups(
                 (self.preset.width * self.preset.height).div_ceil(64) as u32,
@@ -341,15 +358,11 @@ impl Gpu {
             Ok(())
         }
     }
-    pub fn upload_draw(&mut self, state: &[u32], draw: bool) -> Result<(), JsValue> {
+    pub fn upload_draw(&mut self, state: &[u32]) -> Result<(), JsValue> {
         self.check()?;
         self.queue
             .write_buffer(&self.buffers[0], 0, bytemuck::cast_slice(state));
-        if draw {
-            self.draw(self.device.create_command_encoder(&Default::default()), 0)
-        } else {
-            Ok(())
-        }
+        self.draw(self.device.create_command_encoder(&Default::default()), 0)
     }
     fn draw(&self, mut encoder: wgpu::CommandEncoder, slot: usize) -> Result<(), JsValue> {
         let output = match self.surface.get_current_texture() {

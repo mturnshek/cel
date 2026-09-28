@@ -12,8 +12,6 @@ import sys
 import time
 
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
 import numpy as np
 from precision_presets import PRESETS
 
@@ -114,7 +112,7 @@ def main():
     parser.add_argument("--frames", type=int, default=3600)
     args = parser.parse_args()
     lib = load_library()
-    reference_hashes = json.loads((ROOT / "remastered/original_reference.json").read_text())
+    reference_hashes = json.loads((HERE / "original_reference.json").read_text())
     selected_frames = sorted({0, 1, 2, 10, 60, 300, 1000, args.frames} & set(range(args.frames + 1)))
     report = {"machine": platform.platform(), "cpu": subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip(),
               "compiler": subprocess.check_output(["clang++", "--version"], text=True).splitlines()[0],

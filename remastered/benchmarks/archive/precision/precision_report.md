@@ -174,12 +174,12 @@ Colors use each original preset's display palette and subsampling.
 
 ## Reproduce
 
-From the cel repository root, with Clang supporting `_Float16` and `__bf16`:
+From `remastered/`, with Clang supporting `_Float16` and `__bf16`:
 
 ```sh
-remastered/.venv/bin/python remastered/benchmarks/check_precision.py
-remastered/.venv/bin/python remastered/benchmarks/run_precision.py --frames 3600
-remastered/.venv/bin/python remastered/benchmarks/report_precision.py
+python benchmarks/archive/precision/check_precision.py
+python benchmarks/archive/precision/run_precision.py --frames 3600
+python benchmarks/archive/precision/report_precision.py
 ```
 
 Compiler flags:

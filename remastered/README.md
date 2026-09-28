@@ -93,27 +93,29 @@ Brainwaves remains explicitly a reconstruction of incomplete original notes.
 
 ## Rewind and memory
 
-Keep a checkpoint every **128 steps** and at most **256 reconstructed steps**.
+Keep a checkpoint every **64 steps** and at most **128 reconstructed steps**.
 Parallel checkpoints and the reconstruction ring stay in GPU memory. Ordered
 checkpoints and two reconstruction blocks stay in WASM memory. Missing frames
 are recomputed forward; the preceding block is prefetched incrementally while
 rewinding. Returning forward reuses the same history before extending it.
+For Samsara, the 128-state GPU cache alone reserves about 1 GiB. CPU mode
+allocates one GPU display buffer and keeps all simulation history in WASM memory.
 
 For a 180×180 grid, one packed checkpoint is 129,600 bytes. Permanent history
-grows by about 3.5 MiB/min at 60 fps, 13.9 MiB/min at 240 fps, or
-139 MiB/min at 2,400 fps. The GPU cache
-reserves about 31.6 MiB. Checkpoints are retained until changing the preset or
+grows by about 7.0 MiB/min at 60 fps, 27.8 MiB/min at 240 fps, or
+278 MiB/min at 2,400 fps. The GPU cache
+reserves about 15.8 MiB. Checkpoints are retained until changing the preset or
 engine, reloading, or closing the page. These figures exclude engine scratch, renderer resources, browser overhead,
 and driver allocations.
 
 GPU readback occurs for PNG export and explicit benchmark verification only.
 Normal rendering reads GPU buffers directly. Both engines' intermediate frames
-remain reachable; 127 of every 128 are reconstructed rather than permanently saved.
+remain reachable; 63 of every 64 are reconstructed rather than permanently saved.
 
 ## Validation and benchmarks
 
 ```sh
-npm test                 # timing tests, native Rust accuracy/history tests
+npm test                 # worker lifecycle/timing tests, native Rust accuracy/history tests
 npm run check            # Svelte/TypeScript
 npm run build            # release WASM + production web bundle
 # With npm run dev running and Google Chrome installed:
@@ -128,18 +130,22 @@ unsafe WebGPU or overriding the GPU blocklist.
 [Migration benchmark report](benchmarks/rust_webgpu_report.md) includes measured
 speedups, interactive latency, accuracy, methodology, and limitations. Its historical
 measurements used 32-step checkpoints and a 64-step cache; the current settings
-are 128 and 256 respectively. Saved
+are 64 and 128 respectively. Saved
 Python baseline RGB fixtures at frames 0, 1, 2, 10, 60, 300, 1000, and 3600 are in
 `benchmarks/reference/`; hashes and baseline timings are in
 `benchmarks/python_baseline.json`. The old application is not needed to run them.
 
-The earlier float16/BF16 experiment remains in
-[precision report](benchmarks/precision_report.md). Its standalone C++ kernel
-and Python reporting tools are benchmark artifacts only, not app dependencies.
-To rerun that historical experiment separately, install NumPy and Pygame in a
-Python environment and run `python benchmarks/run_precision.py`. Its preset
-fixture definitions live in `benchmarks/precision_presets.py`.
+The completed float16/BF16 experiment, its tools, and the original JavaScript
+reference generator are archived together in `benchmarks/archive/precision/`.
+They are not part of the application or current test suite. See the archived
+[precision report](benchmarks/archive/precision/precision_report.md).
+To rerun it, install NumPy and Pygame and run
+`python benchmarks/archive/precision/run_precision.py`. Regenerating its original
+JavaScript hashes requires the old repository:
+`node benchmarks/archive/precision/generate_reference.js /path/to/cellular_automata_color_mixing`.
 
-`original_reference.json` and `generate_reference.js` preserve the earlier
-JavaScript-double comparison. The migration target is the agreed float32,
-8-bit-storage version, not the old JavaScript double-precision trajectories.
+Browser screenshots, downloads, and new benchmark results go to ignored
+`test-results/`. Saved migration reports remain historical records. The benchmark
+selects engines from preset metadata and fails on accuracy or rewind mismatches.
+Use `PRESET=snowflakes_flashing npm run bench` for one baseline preset (both
+supported engines); all browser scripts accept `BASE_URL`.

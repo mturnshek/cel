@@ -1,55 +1,70 @@
-export type Preset = {
-  key: string;
-  name: string;
-  width: number;
-  height: number;
-  blend: number;
-  ordered: boolean;
-  fixed_edges: boolean;
-  entropic: boolean;
-  palette: number;
-  stride: number;
-  sample_scale: number;
-};
-export type Status = { index: number; latest: number; memory: number };
+import type { Operation, Operations, Response } from './protocol';
+export type { Preset, Status } from './protocol';
+
 export class Client {
-  worker = new Worker(new URL('./engine.worker.ts', import.meta.url), {
-    type: 'module',
-  });
-  serial = 0;
-  pending = new Map<
+  private readonly worker: Worker;
+  private serial = 0;
+  private failure: Error | null = null;
+  private pending = new Map<
     number,
-    { resolve: (value: any) => void; reject: (reason: any) => void }
+    {
+      resolve: (value: unknown) => void;
+      reject: (reason: Error) => void;
+    }
   >();
-  constructor() {
-    this.worker.onmessage = ({ data }) => {
+
+  constructor(
+    worker = new Worker(new URL('./engine.worker.ts', import.meta.url), {
+      type: 'module',
+    }),
+  ) {
+    this.worker = worker;
+    worker.onmessage = ({ data }: MessageEvent<Response>) => {
       const pending = this.pending.get(data.id);
       if (!pending) return;
       this.pending.delete(data.id);
-      data.error
-        ? pending.reject(new Error(data.error))
-        : pending.resolve(data.result);
+      if ('error' in data) pending.reject(new Error(data.error));
+      else pending.resolve(data.result);
     };
-    this.worker.onerror = (event) => {
-      for (const p of this.pending.values())
-        p.reject(new Error(event.message || 'Simulation worker stopped'));
-      this.pending.clear();
-    };
+    worker.onerror = (event) =>
+      this.stop(new Error(event.message || 'Simulation worker stopped'));
+    worker.onmessageerror = () =>
+      this.stop(new Error('Could not read simulation worker response'));
   }
-  call<T = any>(
-    type: string,
-    args: any = {},
-    transfer: Transferable[] = [],
-  ): Promise<T> {
+
+  call<K extends Operation>(
+    type: K,
+    ...parameters: Operations[K]['args'] extends undefined
+      ? [args?: undefined, transfer?: Transferable[]]
+      : [args: Operations[K]['args'], transfer?: Transferable[]]
+  ): Promise<Operations[K]['result']> {
+    if (this.failure) return Promise.reject(this.failure);
+    const [args, transfer = []] = parameters;
     const id = ++this.serial;
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
-      this.worker.postMessage({ id, type, ...args }, transfer);
+      // Each request ID retains the result type of its operation at this boundary.
+      this.pending.set(id, {
+        resolve: (value) => resolve(value as Operations[K]['result']),
+        reject,
+      });
+      try {
+        this.worker.postMessage({ id, type, args }, transfer);
+      } catch (error) {
+        this.pending.delete(id);
+        reject(error);
+      }
     });
   }
-  close() {
+
+  private stop(error: Error) {
+    if (this.failure) return;
+    this.failure = error;
     this.worker.terminate();
-    for (const p of this.pending.values()) p.reject(new Error('Viewer closed'));
+    for (const pending of this.pending.values()) pending.reject(error);
     this.pending.clear();
+  }
+
+  close() {
+    this.stop(new Error('Viewer closed'));
   }
 }

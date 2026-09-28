@@ -1,0 +1,949 @@
+{
+  "browser": "154.0.8037.58",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false
+  },
+  "date": "2026-09-27T12:18:39.532Z",
+  "results": [
+    {
+      "preset": "snowflakes_flashing",
+      "engine": "parallel-gpu",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.008007812779396772,
+      "samples": [
+        0.008593750186264515,
+        0.009179687593132257,
+        0.008007812779396772,
+        0.0072265625931322575,
+        0.00644531287252903
+      ],
+      "python_step_ms": 0.4393428535156251,
+      "speedup": 54.8642763784396,
+      "forward_4_render_median_ms": 0.5,
+      "forward_4_render_p99_ms": 0.7999999523162842,
+      "rewind_4_render_median_ms": 0.5,
+      "rewind_4_render_p99_ms": 0.7000000476837158,
+      "history_bytes": 14644800
+    },
+    {
+      "preset": "snowflakes_flashing",
+      "engine": "ordered-wasm",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.4083984377793968,
+      "samples": [
+        0.41464843740686774,
+        0.4083984377793968,
+        0.40566406259313226,
+        0.40585937537252903,
+        0.41054687462747097
+      ],
+      "python_step_ms": 0.4393428535156251,
+      "speedup": 1.0757701618656619,
+      "forward_4_render_median_ms": 2.5,
+      "forward_4_render_p99_ms": 3,
+      "rewind_4_render_median_ms": 3.5,
+      "rewind_4_render_p99_ms": 4.5,
+      "history_bytes": 14385600
+    },
+    {
+      "preset": "shivas_locket",
+      "engine": "parallel-gpu",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.007031250279396772,
+      "samples": [
+        0.00742187537252903,
+        0.007031250279396772,
+        0.0074218749068677425,
+        0.006054687779396772,
+        0.006640624720603228
+      ],
+      "python_step_ms": 0.4631665039062493,
+      "speedup": 65.87256682690372,
+      "forward_4_render_median_ms": 0.5,
+      "forward_4_render_p99_ms": 0.7999999523162842,
+      "rewind_4_render_median_ms": 0.5,
+      "rewind_4_render_p99_ms": 0.7000000476837158,
+      "history_bytes": 14644800
+    },
+    {
+      "preset": "shivas_locket",
+      "engine": "ordered-wasm",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.396484375,
+      "samples": [
+        0.396484375,
+        0.39687500009313226,
+        0.39609374990686774,
+        0.3962890626862645,
+        0.3972656247206032
+      ],
+      "python_step_ms": 0.4631665039062493,
+      "speedup": 1.168183497536944,
+      "forward_4_render_median_ms": 2.5,
+      "forward_4_render_p99_ms": 3,
+      "rewind_4_render_median_ms": 3.5,
+      "rewind_4_render_p99_ms": 4.5,
+      "history_bytes": 14385600
+    },
+    {
+      "preset": "shiva_appears1",
+      "engine": "parallel-gpu",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.007617187220603228,
+      "samples": [
+        0.007617187220603228,
+        0.00839843787252903,
+        0.0072265625931322575,
+        0.007617187220603228,
+        0.00742187537252903
+      ],
+      "python_step_ms": 0.553359619140624,
+      "speedup": 72.64618856208209,
+      "forward_4_render_median_ms": 0.5,
+      "forward_4_render_p99_ms": 0.7000000476837158,
+      "rewind_4_render_median_ms": 0.5,
+      "rewind_4_render_p99_ms": 0.7000000476837158,
+      "history_bytes": 17356800
+    },
+    {
+      "preset": "shiva_appears1",
+      "engine": "ordered-wasm",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.4539062501862645,
+      "samples": [
+        0.4523437498137355,
+        0.46445312537252903,
+        0.4539062501862645,
+        0.4533203123137355,
+        0.4539062501862645
+      ],
+      "python_step_ms": 0.553359619140624,
+      "speedup": 1.2191055287596237,
+      "forward_4_render_median_ms": 2.8999998569488525,
+      "forward_4_render_p99_ms": 3.4000000953674316,
+      "rewind_4_render_median_ms": 4.099999904632568,
+      "rewind_4_render_p99_ms": 5.3999998569488525,
+      "history_bytes": 17049600
+    },
+    {
+      "preset": "sketch",
+      "engine": "parallel-gpu",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.0064453124068677425,
+      "samples": [
+        0.0064453124068677425,
+        0.005859375,
+        0.006640624720603228,
+        0.0064453124068677425,
+        0.005859375
+      ],
+      "python_step_ms": 0.2757434902343724,
+      "speedup": 42.78202092121345,
+      "forward_4_render_median_ms": 0.5,
+      "forward_4_render_p99_ms": 1,
+      "rewind_4_render_median_ms": 0.5,
+      "rewind_4_render_p99_ms": 1,
+      "history_bytes": 8678400
+    },
+    {
+      "preset": "sketch",
+      "engine": "ordered-wasm",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.22675781277939677,
+      "samples": [
+        0.22636718768626451,
+        0.22714843740686774,
+        0.22792968759313226,
+        0.2265625,
+        0.22675781277939677
+      ],
+      "python_step_ms": 0.2757434902343724,
+      "speedup": 1.2160264153836753,
+      "forward_4_render_median_ms": 1.6999998092651367,
+      "forward_4_render_p99_ms": 2.3000001907348633,
+      "rewind_4_render_median_ms": 2.200000047683716,
+      "rewind_4_render_p99_ms": 4.299999952316284,
+      "history_bytes": 8524800
+    },
+    {
+      "preset": "solenoidic_whirls",
+      "engine": "ordered-wasm",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.16328125027939677,
+      "samples": [
+        0.162109375,
+        0.15859375009313226,
+        0.16328125027939677,
+        0.16816406231373549,
+        0.16874999972060323
+      ],
+      "python_step_ms": 0.23601660156249982,
+      "speedup": 1.4454605238424056,
+      "forward_4_render_median_ms": 1.4000000953674316,
+      "forward_4_render_p99_ms": 2,
+      "rewind_4_render_median_ms": 1.8999998569488525,
+      "rewind_4_render_p99_ms": 2.8000001907348633,
+      "history_bytes": 4440000
+    },
+    {
+      "preset": "whirlpools_brain",
+      "engine": "ordered-wasm",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.5876953122206032,
+      "samples": [
+        0.5876953122206032,
+        0.5888671875,
+        0.5880859373137355,
+        0.5871093748137355,
+        0.5859375
+      ],
+      "python_step_ms": 0.8939436035156206,
+      "speedup": 1.5211004493771783,
+      "forward_4_render_median_ms": 3.299999952316284,
+      "forward_4_render_p99_ms": 3.799999952316284,
+      "rewind_4_render_median_ms": 4.599999904632568,
+      "rewind_4_render_p99_ms": 6.299999952316284,
+      "history_bytes": 14385600
+    },
+    {
+      "preset": "entropic_decay",
+      "engine": "ordered-wasm",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.21269531222060323,
+      "samples": [
+        0.21328124962747097,
+        0.21249999990686774,
+        0.21269531222060323,
+        0.21269531222060323,
+        0.21230468759313226
+      ],
+      "python_step_ms": 0.24980094531249636,
+      "speedup": 1.1744544000735095,
+      "forward_4_render_median_ms": 1.4000000953674316,
+      "forward_4_render_p99_ms": 1.8000001907348633,
+      "rewind_4_render_median_ms": 1.9000000953674316,
+      "rewind_4_render_p99_ms": 3,
+      "history_bytes": 4440000
+    },
+    {
+      "preset": "brainwaves",
+      "engine": "ordered-wasm",
+      "accuracy": [
+        {
+          "frame": 0,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 2,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 10,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 60,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 300,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 1000,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        },
+        {
+          "frame": 3600,
+          "exact": true,
+          "mae": 0,
+          "max": 0,
+          "differentFraction": 0
+        }
+      ],
+      "rewindExact": true,
+      "step_ms": 0.5886718751862645,
+      "samples": [
+        0.5886718751862645,
+        0.5884765624068677,
+        0.5910156248137355,
+        0.5896484372206032,
+        0.5865234374068677
+      ],
+      "python_step_ms": 0.9159165039062458,
+      "speedup": 1.5559032841792149,
+      "forward_4_render_median_ms": 3.299999952316284,
+      "forward_4_render_p99_ms": 3.8999998569488525,
+      "rewind_4_render_median_ms": 4.799999952316284,
+      "rewind_4_render_p99_ms": 6.1000001430511475,
+      "history_bytes": 14385600
+    }
+  ]
+}

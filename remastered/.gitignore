@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+node_modules/
+dist/
+engine/target/
+src/wasm/
+playwright-report/
+test-results/

@@ -1,0 +1,74 @@
+[
+  {
+    "preset": "snowflakes_flashing",
+    "forward_step_ms": 0.49725050878906263,
+    "rewind_4_steps_and_draw_p99_ms": 4.666682619999731,
+    "rewind_max_ms": 5.216125000000016,
+    "history_MiB_at_2048": 8.89892578125,
+    "checkpoints": 65,
+    "cache_blocks": 2
+  },
+  {
+    "preset": "shivas_locket",
+    "forward_step_ms": 0.5418596596679687,
+    "rewind_4_steps_and_draw_p99_ms": 5.22982412999994,
+    "rewind_max_ms": 5.405125000000233,
+    "history_MiB_at_2048": 8.89892578125,
+    "checkpoints": 65,
+    "cache_blocks": 2
+  },
+  {
+    "preset": "shiva_appears1",
+    "forward_step_ms": 0.6763393149414061,
+    "rewind_4_steps_and_draw_p99_ms": 6.57910311999963,
+    "rewind_max_ms": 6.761959000000317,
+    "history_MiB_at_2048": 10.546875,
+    "checkpoints": 65,
+    "cache_blocks": 2
+  },
+  {
+    "preset": "sketch",
+    "forward_step_ms": 0.32524072265625004,
+    "rewind_4_steps_and_draw_p99_ms": 3.221977119999231,
+    "rewind_max_ms": 3.3553749999999383,
+    "history_MiB_at_2048": 5.2734375,
+    "checkpoints": 65,
+    "cache_blocks": 2
+  },
+  {
+    "preset": "solenoidic_whirls",
+    "forward_step_ms": 0.24890049218749977,
+    "rewind_4_steps_and_draw_p99_ms": 2.280083509999997,
+    "rewind_max_ms": 2.3558329999993077,
+    "history_MiB_at_2048": 2.74658203125,
+    "checkpoints": 65,
+    "cache_blocks": 2
+  },
+  {
+    "preset": "whirlpools_brain",
+    "forward_step_ms": 0.9787306518554686,
+    "rewind_4_steps_and_draw_p99_ms": 8.82609162999934,
+    "rewind_max_ms": 9.004916000000307,
+    "history_MiB_at_2048": 8.89892578125,
+    "checkpoints": 65,
+    "cache_blocks": 2
+  },
+  {
+    "preset": "entropic_decay",
+    "forward_step_ms": 0.2998857421875004,
+    "rewind_4_steps_and_draw_p99_ms": 2.836152999999868,
+    "rewind_max_ms": 2.8970830000005776,
+    "history_MiB_at_2048": 2.74658203125,
+    "checkpoints": 65,
+    "cache_blocks": 2
+  },
+  {
+    "preset": "brainwaves",
+    "forward_step_ms": 0.8963732099609373,
+    "rewind_4_steps_and_draw_p99_ms": 8.7082978799992,
+    "rewind_max_ms": 9.766208000002052,
+    "history_MiB_at_2048": 8.89892578125,
+    "checkpoints": 65,
+    "cache_blocks": 2
+  }
+]

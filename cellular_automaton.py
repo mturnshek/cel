@@ -6,7 +6,11 @@ from typing import Callable, List
 class CellularAutomaton2D:
     def __init__(
         self, rule: Callable, neighborhood: List[List[bool]], grid,
+        cyclic=True, pad_cell=0,
     ):
+        """Wrap at the edges by default, or use a scalar or vector pad_cell outside the grid."""
+        self.cyclic = cyclic
+        self.pad_cell = pad_cell
 
         if not self._is_valid_rule(rule):
             raise Exception("Invalid rule")
@@ -29,15 +33,25 @@ class CellularAutomaton2D:
         self._shifts_tuple = tuple(self._shifts)
 
         self._generate_next_grid_jit = jax.jit(
-            self._generate_next_grid, static_argnums=[1, 2]
+            self._generate_next_grid, static_argnums=[1, 2, 3]
         )
 
     @staticmethod
-    def _generate_next_grid(grid, shifts, rule):
-        # TODO: handle non-cyclic and pad-cell
+    def _generate_next_grid(grid, shifts, rule, cyclic=True, pad_cell=0):
         shift_matrices = []
-        for (shift_x, shift_y) in shifts:
-            shift_matrices.append(np.roll(grid, (shift_x, shift_y), axis=(1, 0)))
+        if not cyclic:
+            height, width = grid.shape[:2]
+            rows = np.arange(height)[:, None]
+            cols = np.arange(width)[None, :]
+            padding = np.asarray(pad_cell, dtype=grid.dtype)
+        for shift_x, shift_y in shifts:
+            shifted = np.roll(grid, (shift_x, shift_y), axis=(1, 0))
+            if not cyclic:
+                # Replace cells that rolled in from the opposite edge.
+                inside = ((rows >= shift_y) & (rows < height + shift_y) &
+                          (cols >= shift_x) & (cols < width + shift_x))
+                shifted = np.where(inside[..., None], shifted, padding)
+            shift_matrices.append(shifted)
 
         # Stack these matrices to create a 3D block.
         shift_block = np.array(shift_matrices)
@@ -62,7 +76,9 @@ class CellularAutomaton2D:
     def step(self, n=1):
         for i in range(n):
             # Use the tuple version of shifts instead of the list
-            self.grid = self._generate_next_grid_jit(self.grid, self._shifts_tuple, self.rule)
+            self.grid = self._generate_next_grid_jit(
+                self.grid, self._shifts_tuple, self.rule, self.cyclic, self.pad_cell
+            )
 
     def _generate_shifts(self):
         height = len(self.neighborhood)
